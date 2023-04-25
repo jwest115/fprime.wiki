@@ -120,11 +120,10 @@ This process will create and F´ release. Ensure that all necessary above releas
 
 1. Update `fprime/requirements.txt` to include updated versions of the three packages published above
 2. Update `FALLBACK_VERSION` (located at `Autocoders/Python/src/fprime_ac/utils/version.py`) to the upcoming version
-2. Create PR for step 1 and step 2, merge into `devel`
-3. Create PR from `devel` into `master` and get it merged.
-4. Repeat step 3 until CI passes and `master` is stable
-6. Tag and release `master` through Github UI selecting tag created here.
-7. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
+3. Create PR for step 1 and step 2, merge into `devel`
+4. Create PR from `devel` into `master` and get it merged.
+5. Tag and release `master` through Github UI.
+6. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
 ```
 git checkout <tag>
 python3 setup.py sdist bdist_wheel
