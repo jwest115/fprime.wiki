@@ -69,50 +69,23 @@ twine upload dist/*
 ## Release F´ Tools
 
 Run this section if the F´ tools need to be released. This section can be skipped if F´ tools will remain at the current tag/version.
-
-1. Release [fprime-tools](https://github.com/fprime-community/fprime-tools) using Github Release
+1. Create PR to merge `devel` into `master` and get it merged 
+2. Release [fprime-tools](https://github.com/fprime-community/fprime-tools) using Github Release
   1. Select Releases and Draft new release
   2. Type in description of release
   3. Choose a tag and type in desired tag
-1. Checkout new [fprime-tools](https://github.com/fprime-community/fprime-tools) tag
-```
-git fetch upstream
-git checkout <tag>
-git clean -xdf .
 
-```
-2. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
-```
-python3 setup.py sdist bdist_wheel
-```
-3. Publish source and binary distributions. WARNING: this **cannot** be undone
-```
-twine upload dist/*
-```
 
 ## Release F´ GDS
 
 Run this section if the F´ GDS need to be released. This section can be skipped if F´ GDS will remain at the current tag/version.
 
-1. Release [fprime-gds](https://github.com/fprime-community/fprime-gds) using Github Release
+1. Create PR to merge `devel` into `master` and get it merged 
+2. Release [fprime-gds](https://github.com/fprime-community/fprime-gds) using Github Release
   1. Select Releases and Draft new release
   2. Type in description of release
   3. Choose a tag and type in desired tag
-1. Checkout new [fprime-gds](https://github.com/fprime-community/fprime-gds) tag
-```
-git fetch upstream
-git checkout <tag>
-git clean -xdf .
 
-```
-2. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
-```
-python3 setup.py sdist bdist_wheel
-```
-3. Publish source and binary distributions. WARNING: this **cannot** be undone
-```
-twine upload dist/*
-```
 
 ## Release F´
 
@@ -123,14 +96,5 @@ This process will create and F´ release. Ensure that all necessary above releas
 3. Create PR for step 1 and step 2, merge into `devel`
 4. Create PR from `devel` into `master` and get it merged.
 5. Tag and release `master` through Github UI.
-6. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
-```
-git checkout <tag>
-python3 setup.py sdist bdist_wheel
-```
-3. Publish source and binary distributions. WARNING: this **cannot** be undone
-```
-twine upload dist/*
-```
 
 Hurrah!
