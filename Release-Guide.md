@@ -9,20 +9,16 @@ The access a user requires to release F´ includes:
 3. Administrator access to the GDS repo, [fprime-gds](https://github.com/fprime-community/fprime-tools)
 4. Administrator access to the fprime-fpp repo, [fprime-fpp](https://github.com/fprime-community/fprime-fpp)
 5. Administrator access to the fpp repo, [fpp](https://github.com/fprime-community/fpp)
-6. PyPi ownership of the following repos: fprime, fprime-tools, fprime-gds, and fprime-pip
+6. PyPi ownership of the following repos: fprime, fprime-tools, fprime-gds, and fprime-fpp
 
 ### Required Tools 
 
 In order to perform an F´ release the following tools are **strictly** required. 
 
-0. Linux (e.g. Ubuntu) and macOS machine running x86_64 architecture
-1. GraalVM Community Edition (https://www.graalvm.org/) with native-image installed (`gu install native-image`).
-3. `java` and `sbt-1.5.5`
-4. Python packages installed via `pip`:
-  1. `setuptools_scm`
-  2. `twine`
-5. F´ requirements `git`, `python`, etc.
-6. Github login and access as documented above.
+1. Linux (e.g. Ubuntu) and macOS machine running x86_64 architecture
+2. Python packages installed via `pip`:
+3. F´ requirements `git`, `python`, etc.
+4. Github login and access as documented above.
 
 **WARNING**: all tools **must** be on PATH.
 
@@ -122,37 +118,13 @@ twine upload dist/*
 
 This process will create and F´ release. Ensure that all necessary above releases have been accomplished. Ensure that **all** PRs have been merged into `devel` with the exception of those made in this section.
 
-1. Updated `fprime/setup.py` to include updated versions of the three packages published with `twine` above
-2. Create PR for step 1 and merge into `devel`
+1. Update `fprime/requirements.txt` to include updated versions of the three packages published above
+2. Update `FALLBACK_VERSION` (located at `Autocoders/Python/src/fprime_ac/utils/version.py`) to the upcoming version
+2. Create PR for step 1 and step 2, merge into `devel`
 3. Create PR from `devel` into `master` and get it merged.
 4. Repeat step 3 until CI passes and `master` is stable
-6. Ensure clean `master` and `devel` branches by deleting local copies. This will scrub outstanding changes on `master` and `devel` branches.
-```
-git fetch upstream
-git checkout upstream/master
-git branch -d master devel
-```
-5. Update [FALLBACK_VERSION](https://github.com/nasa/fprime/blob/master/Autocoders/Python/src/fprime_ac/utils/version.py#L6) on `master` and commit
-```
-git checkout upstream/master
-git checkout -b master
--- change version --
-git commit -m "bumping fallback version to <tag>"
-```
-6. Tag master, and rebase `devel`. **WARNING:** only use **rebase** in this step. Using `merge` or `pull` will destroy F´.
-```
-git checkout master
-git tag -a -m "fprime release <tag>`
-git checkout upstream/devel
-git checkout -b devel
-git rebase upstream/master
-```
-7. Push coherent F´ repository state
-```
-git push upstream <tag> master devel
-```
-8. Release through Github UI selecting tag created here.
-6. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
+6. Tag and release `master` through Github UI selecting tag created here.
+7. Build source and binary distribution package. WARNING: `git clean -xdf .` above **must** have been run first.
 ```
 git checkout <tag>
 python3 setup.py sdist bdist_wheel
