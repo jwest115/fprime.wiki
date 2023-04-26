@@ -15,10 +15,9 @@ The access a user requires to release F´ includes:
 
 In order to perform an F´ release the following tools are **strictly** required. 
 
-1. Linux (e.g. Ubuntu) and macOS machine running x86_64 architecture
-2. Python packages installed via `pip`:
-3. F´ requirements `git`, `python`, etc.
-4. Github login and access as documented above.
+1. Python packages installed via `pip`:
+2. F´ requirements `git`, `python`, etc.
+3. Github login and access as documented above.
 
 **WARNING**: all tools **must** be on PATH.
 
@@ -69,8 +68,7 @@ twine upload dist/*
 ## Release F´ Tools
 
 Run this section if the F´ tools need to be released. This section can be skipped if F´ tools will remain at the current tag/version.
-1. Create PR to merge `devel` into `master` and get it merged 
-2. Release [fprime-tools](https://github.com/fprime-community/fprime-tools) using Github Release
+1. Release [fprime-tools](https://github.com/fprime-community/fprime-tools) using Github Release
   1. Select Releases and Draft new release
   2. Type in description of release
   3. Choose a tag and type in desired tag
@@ -80,8 +78,7 @@ Run this section if the F´ tools need to be released. This section can be skipp
 
 Run this section if the F´ GDS need to be released. This section can be skipped if F´ GDS will remain at the current tag/version.
 
-1. Create PR to merge `devel` into `master` and get it merged 
-2. Release [fprime-gds](https://github.com/fprime-community/fprime-gds) using Github Release
+1. Release [fprime-gds](https://github.com/fprime-community/fprime-gds) using Github Release
   1. Select Releases and Draft new release
   2. Type in description of release
   3. Choose a tag and type in desired tag
